@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML · 思维导图</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="toolbar">
+    <div class="brand">UML<span>·</span>MindMap</div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button class="btn" id="btnNew">新建</button>
+      <button class="btn" id="btnImport">导入</button>
+      <button class="btn" id="btnExport">导出</button>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button class="btn icon" id="btnUndo" title="撤销 Ctrl+Z">↶</button>
+      <button class="btn icon" id="btnRedo" title="重做 Ctrl+Y">↷</button>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button class="btn" id="btnAddTopic">主题</button>
+      <button class="btn" id="btnAddBranch">分支</button>
+      <button class="btn" id="btnAddClass">类</button>
+      <button class="btn" id="btnAddComment">注释</button>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button class="btn" id="btnLayout" title="以选中节点为根做树形布局">树形布局</button>
+      <button class="btn" id="btnFit" title="缩放到全部内容">适应</button>
+    </div>
+    <div class="tb-spacer"></div>
+    <div class="zoom-box">
+      <button class="btn icon" id="btnZoomOut">−</button>
+      <span id="zoomLabel">100%</span>
+      <button class="btn icon" id="btnZoomIn">+</button>
+      <button class="btn" id="btnZoomReset">1:1</button>
+    </div>
+  </header>
+
+  <main id="workspace">
+    <aside id="leftbar">
+      <div class="lb-title">组件</div>
+      <div class="lb-item" data-kind="topic"><span class="dot" style="background:#ff9800"></span>中心主题</div>
+      <div class="lb-item" data-kind="branch"><span class="dot" style="background:#26c6da"></span>分支节点</div>
+      <div class="lb-item" data-kind="class"><span class="dot" style="background:#3d8bfd"></span>UML 类</div>
+      <div class="lb-item" data-kind="comment"><span class="dot" style="background:#9c27b0"></span>注释框</div>
+      <div class="lb-title">操作提示</div>
+      <div class="lb-tip">双击空白 · 新建主题</div>
+      <div class="lb-tip">Tab · 建子节点</div>
+      <div class="lb-tip">Enter · 编辑标题</div>
+      <div class="lb-tip">空格 + 拖拽 · 平移</div>
+      <div class="lb-tip">右键拖拽 · 平移</div>
+      <div class="lb-tip">拖动节点边缘圆点 · 连线</div>
+    </aside>
+
+    <div id="canvasWrap">
+      <canvas id="canvas"></canvas>
+      <div id="inlineEditorWrap"></div>
+      <div id="contextMenu" class="ctx-menu hidden"></div>
+    </div>
+
+    <aside id="inspector">
+      <div class="insp-empty">未选中任何对象</div>
+    </aside>
+  </main>
+
+  <footer id="statusbar">
+    <span id="stNodes">节点 0</span>
+    <span id="stEdges">连线 0</span>
+    <span id="stSel">选中 0</span>
+    <span id="stPos">0, 0</span>
+    <span class="tb-spacer"></span>
+    <span id="stSaved">已保存</span>
+  </footer>
+</div>
+<input type="file" id="fileInput" accept="application/json,.json" hidden>
+
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/io.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/interaction.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
